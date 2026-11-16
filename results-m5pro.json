@@ -1,0 +1,82 @@
+{
+  "bandwidth_gbps": 240.58744168369086,
+  "rows": [
+    {
+      "model": "qwen3:1.7b",
+      "kind": "dense",
+      "file": 1359293444,
+      "active_frac": 1.0,
+      "bytes_per_tok": 1359293444.0,
+      "decode_tps": 176.99448396934287,
+      "prefill_tps": 8060.89981477704,
+      "implied_gbps": 240.58744168369086,
+      "quant": "Q4_K_M"
+    },
+    {
+      "model": "qwen3:8b",
+      "kind": "dense",
+      "file": 5225388164,
+      "active_frac": 1.0,
+      "bytes_per_tok": 5225388164.0,
+      "decode_tps": 52.09044389900082,
+      "prefill_tps": 2567.032922398381,
+      "implied_gbps": 272.19278900734486,
+      "quant": "Q4_K_M"
+    },
+    {
+      "model": "ministral-3:14b",
+      "kind": "dense",
+      "file": 9082537546,
+      "active_frac": 1.0,
+      "bytes_per_tok": 9082537546.0,
+      "decode_tps": 31.185854329849416,
+      "prefill_tps": 17218.317972733035,
+      "implied_gbps": 283.24669285494394,
+      "quant": "Q4_K_M"
+    },
+    {
+      "model": "gemma4:31b",
+      "kind": "dense",
+      "file": 19868981791,
+      "active_frac": 1.0,
+      "bytes_per_tok": 19868981791.0,
+      "decode_tps": 14.097491039672803,
+      "prefill_tps": 245.18834462103143,
+      "implied_gbps": 280.1027927660446,
+      "quant": "Q4_K_M"
+    },
+    {
+      "model": "gpt-oss:20b",
+      "kind": "MoE",
+      "file": 13793441244,
+      "active_frac": 0.20049225277202243,
+      "bytes_per_tok": 2765478108.4880877,
+      "decode_tps": 65.52379396391497,
+      "prefill_tps": 2430.578685366836,
+      "implied_gbps": 181.20461779229075,
+      "quant": "MXFP4"
+    },
+    {
+      "model": "gemma4:26b",
+      "kind": "MoE",
+      "file": 18604148513,
+      "active_frac": 0.1514885002839333,
+      "bytes_per_tok": 2818314557.2939377,
+      "decode_tps": 81.35163285017718,
+      "prefill_tps": 1097.668273213832,
+      "implied_gbps": 229.27449112128608,
+      "quant": "Q4_K_M"
+    },
+    {
+      "model": "qwen3.6:35b-a3b",
+      "kind": "MoE",
+      "file": 22621314381,
+      "active_frac": 0.09912587596687038,
+      "bytes_per_tok": 2242357603.538587,
+      "decode_tps": 98.24849080280407,
+      "prefill_tps": 1859.2388808740418,
+      "implied_gbps": 220.30825038785864,
+      "quant": "Q4_K_M"
+    }
+  ]
+}
