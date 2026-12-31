@@ -1,0 +1,25 @@
+Makefile
+  s_0d3092912e5836::t_aaf75ca777f96c 1-24
+pyproject.toml
+  s_0d3092912e5836::t_59838eb2744fc8 28
+tests/test_ollama.py
+  s_0d3092912e5836::t_5f9849ba412dfd 9,26,31,85
+uv.lock
+  s_0d3092912e5836::t_066d4fa66929d7 305,316,352-376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c5ddde0929b841c29719b70bea414e580303f2e",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
