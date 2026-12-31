@@ -84,4 +84,9 @@ def parallel_sweep(client: Client, model: str, max_users: int, tokens: int) -> I
     """Yield one row per user level (1, 2, 4, ...) as soon as that level is measured."""
     for n in user_levels(max_users):
         wall, toks = parallel_point(client, model, n, tokens)
-        yield {"users": n, "wall_s": wall, "total_tps": toks / wall, "per_user_tps": toks / wall / n}
+        yield {
+            "users": n,
+            "wall_s": wall,
+            "total_tps": toks / wall,
+            "per_user_tps": toks / wall / n,
+        }

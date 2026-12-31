@@ -58,7 +58,7 @@ def test_models_row() -> None:
 
 def test_parallel_table_matches_the_saved_transcript() -> None:
     saved = (REPO / "results-m5pro-parallel.txt").read_text().splitlines()
-    assert report.PARALLEL_HEADER == saved[3]
+    assert saved[3] == report.PARALLEL_HEADER
     row = {"users": 4, "wall_s": 5.6, "total_tps": 91.2, "per_user_tps": 22.8}
     assert report.parallel_row(row) == saved[6]
 
