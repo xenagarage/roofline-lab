@@ -1,0 +1,21 @@
+README.md
+  s_0d3092912e5836::t_ec8d665f790a7f 43
+training/README.md
+  s_0d3092912e5836::t_7e0a8826a7b713 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51dd407f7a9a9f6b47d4dd77f691bace17c6c4b3",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "unknown"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
