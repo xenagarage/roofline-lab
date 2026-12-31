@@ -40,6 +40,6 @@ Batching (`results-m5pro-parallel.txt`): default Ollama queues requests, so 1, 2
 
 - `roofline.py`: the tool
 - `results-m5pro.json`, `results-m5pro-parallel.txt`: measured results
-- `DEMO.md`: a five-minute demo script
+- [`training/DEMO.md`](training/DEMO.md): a five-minute demo script
 
 Pairs with `~/Projects/llm-train-serve-lab`, which covers vLLM, prefix caching and load testing on GPUs.
