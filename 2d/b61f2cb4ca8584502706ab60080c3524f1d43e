@@ -1,0 +1,27 @@
+pyproject.toml
+  s_0d3092912e5836::t_c26a212981a3b7 27,41-48
+roofline.py
+  s_0d3092912e5836::t_9d1bee05cb3d61 15
+src/roofline_lab/measure.py
+  s_0d3092912e5836::t_90794c81f77bf0 87-92
+tests/test_report.py
+  s_0d3092912e5836::t_3951a5453a4141 61
+uv.lock
+  s_0d3092912e5836::t_f483975777147b 304,314-339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2db61f2cb4ca8584502706ab60080c3524f1d43e",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
