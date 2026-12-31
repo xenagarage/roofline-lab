@@ -22,8 +22,7 @@ def normalise_model_info(model_info: dict) -> dict:
 
     `qwen3.block_count` becomes `block_count`; keys under `general.` keep their name."""
     return {
-        k.split(".", 1)[-1] if not k.startswith("general.") else k: v
-        for k, v in model_info.items()
+        k.split(".", 1)[-1] if not k.startswith("general.") else k: v for k, v in model_info.items()
     }
 
 

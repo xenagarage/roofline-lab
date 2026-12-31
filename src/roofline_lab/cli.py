@@ -97,9 +97,7 @@ def cmd_run(args: argparse.Namespace, client: OllamaClient) -> None:
         raise RooflineError(f"no models are installed on {client.host}")
     missing = [m for m in models if m not in sizes]
     if missing:
-        raise RooflineError(
-            f"not installed: {', '.join(missing)}  (try: ollama pull {missing[0]})"
-        )
+        raise RooflineError(f"not installed: {', '.join(missing)}  (try: ollama pull {missing[0]})")
 
     rows = []
     for m in models:

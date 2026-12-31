@@ -18,8 +18,7 @@ PARALLEL_HEADER = f"{'users':>6}{'wall time':>11}{'total tok/s':>13}{'per-user t
 PARALLEL_FOOTER = (
     "If total tok/s climbs while wall time barely moves, the server is batching:",
     "the weights are read once per step and shared by every user in the batch.",
-    "If total tok/s stays flat, requests are queued one after another"
-    " (check OLLAMA_NUM_PARALLEL).",
+    "If total tok/s stays flat, requests are queued one after another (check OLLAMA_NUM_PARALLEL).",
 )
 
 
@@ -92,17 +91,17 @@ def kv_lines(model: str, per_tok: float, tokens: int, users: int, fp8: bool) -> 
 def validate_rows(rows: object, source: str) -> list[dict]:
     """Check that rows have the fields the report needs. Raises RooflineError if not."""
     if not isinstance(rows, list) or not rows:
-        raise RooflineError(f"{source}: \"rows\" must be a non-empty list")
+        raise RooflineError(f'{source}: "rows" must be a non-empty list')
     for n, row in enumerate(rows):
         if not isinstance(row, dict):
             raise RooflineError(f"{source}: row {n} is not an object")
         for key in ROW_TEXT_FIELDS:
             if not isinstance(row.get(key), str):
-                raise RooflineError(f"{source}: row {n} needs a text field \"{key}\"")
+                raise RooflineError(f'{source}: row {n} needs a text field "{key}"')
         for key in ROW_NUMBER_FIELDS:
             value = row.get(key)
             if not isinstance(value, Real) or isinstance(value, bool):
-                raise RooflineError(f"{source}: row {n} needs a numeric field \"{key}\"")
+                raise RooflineError(f'{source}: row {n} needs a numeric field "{key}"')
     return rows
 
 
@@ -116,7 +115,7 @@ def load_rows(path: str) -> list[dict]:
     except ValueError as e:
         raise RooflineError(f"{path} is not valid JSON: {e}") from e
     if not isinstance(data, dict) or "rows" not in data:
-        raise RooflineError(f"{path}: expected an object with a \"rows\" list")
+        raise RooflineError(f'{path}: expected an object with a "rows" list')
     return validate_rows(data["rows"], path)
 
 
