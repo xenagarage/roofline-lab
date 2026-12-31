@@ -1,0 +1,39 @@
+.gitignore
+  s_0d3092912e5836::t_d0e773714da16c 2-13
+pyproject.toml
+  s_0d3092912e5836::t_6831c71ae0659f 1-20
+roofline.py
+  s_0d3092912e5836::t_9042c623198d5f 2,4,6-7,11,13,15,18
+src/roofline_lab/__init__.py
+  s_0d3092912e5836::t_df3a4c1d92f426 1-8
+src/roofline_lab/__main__.py
+  s_0d3092912e5836::t_43e5933e23e76e 1-6
+src/roofline_lab/cli.py
+  s_0d3092912e5836::t_5aaf3916e3bb45 1-124
+src/roofline_lab/core.py
+  s_0d3092912e5836::t_fef65777437b19 1-120
+src/roofline_lab/measure.py
+  s_0d3092912e5836::t_d052d73b11db62 1-72
+src/roofline_lab/ollama.py
+  s_0d3092912e5836::t_31f7434f1d3023 1-54
+src/roofline_lab/report.py
+  s_0d3092912e5836::t_1581b6c9ab73ed 1-94
+uv.lock
+  s_0d3092912e5836::t_fcca3071b42eb5 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9c5cee061eaec6b8c09b6c48b2093f53ef539fb",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "unknown"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
