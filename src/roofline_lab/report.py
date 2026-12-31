@@ -3,8 +3,15 @@
 from __future__ import annotations
 
 import json
+from numbers import Real
+from pathlib import Path
 
 from roofline_lab import core
+from roofline_lab.errors import RooflineError
+
+# What `report_lines` reads from every row, and the type it must have.
+ROW_TEXT_FIELDS = ("model", "kind")
+ROW_NUMBER_FIELDS = ("file", "bytes_per_tok", "decode_tps", "implied_gbps")
 
 MODELS_HEADER = f"{'model':<24}{'file':>9}{'params':>9}{'active':>9}{'reads/token':>13}  type"
 PARALLEL_HEADER = f"{'users':>6}{'wall time':>11}{'total tok/s':>13}{'per-user tok/s':>16}"
@@ -82,13 +89,52 @@ def kv_lines(model: str, per_tok: float, tokens: int, users: int, fp8: bool) -> 
     ]
 
 
+def validate_rows(rows: object, source: str) -> list[dict]:
+    """Check that rows have the fields the report needs. Raises RooflineError if not."""
+    if not isinstance(rows, list) or not rows:
+        raise RooflineError(f"{source}: \"rows\" must be a non-empty list")
+    for n, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise RooflineError(f"{source}: row {n} is not an object")
+        for key in ROW_TEXT_FIELDS:
+            if not isinstance(row.get(key), str):
+                raise RooflineError(f"{source}: row {n} needs a text field \"{key}\"")
+        for key in ROW_NUMBER_FIELDS:
+            value = row.get(key)
+            if not isinstance(value, Real) or isinstance(value, bool):
+                raise RooflineError(f"{source}: row {n} needs a numeric field \"{key}\"")
+    return rows
+
+
 def load_rows(path: str) -> list[dict]:
-    """Read the rows of a result file written by `run --json`."""
-    with open(path) as f:
-        return json.load(f)["rows"]
+    """Read and validate the rows of a result file written by `run --json`."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except OSError as e:
+        raise RooflineError(f"cannot read {path}: {e.strerror or e}") from e
+    except ValueError as e:
+        raise RooflineError(f"{path} is not valid JSON: {e}") from e
+    if not isinstance(data, dict) or "rows" not in data:
+        raise RooflineError(f"{path}: expected an object with a \"rows\" list")
+    return validate_rows(data["rows"], path)
+
+
+def prepare_output(path: str) -> None:
+    """Make sure a result file can be written at `path`, before any measuring starts."""
+    target = Path(path)
+    if target.is_dir():
+        raise RooflineError(f"cannot write results to {path}: it is a directory")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise RooflineError(f"cannot create the folder for {path}: {e.strerror or e}") from e
 
 
 def save_rows(path: str, bandwidth: float, rows: list[dict]) -> None:
     """Write a result file: the fitted bandwidth in GB/s and one row per model."""
-    with open(path, "w") as f:
-        json.dump({"bandwidth_gbps": bandwidth / 1e9, "rows": rows}, f, indent=2)
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"bandwidth_gbps": bandwidth / 1e9, "rows": rows}, f, indent=2)
+    except OSError as e:
+        raise RooflineError(f"cannot write {path}: {e.strerror or e}") from e
