@@ -6,20 +6,13 @@ import io
 import json
 import urllib.error
 import urllib.request
+from email.message import Message
 from typing import Any
 
 import pytest
 
 from roofline_lab.errors import RooflineError
 from roofline_lab.ollama import PROMPT, OllamaClient
-
-
-class FakeResponse(io.BytesIO):
-    def __enter__(self) -> FakeResponse:
-        return self
-
-    def __exit__(self, *exc: object) -> None:
-        self.close()
 
 
 class Recorder:
@@ -30,12 +23,12 @@ class Recorder:
         self.error = error
         self.requests: list[tuple[urllib.request.Request, float]] = []
 
-    def __call__(self, req: urllib.request.Request, timeout: float) -> FakeResponse:
+    def __call__(self, req: urllib.request.Request, timeout: float) -> io.BytesIO:
         self.requests.append((req, timeout))
         if self.error is not None:
             raise self.error
         raw = self.answer if isinstance(self.answer, bytes) else json.dumps(self.answer).encode()
-        return FakeResponse(raw)
+        return io.BytesIO(raw)
 
 
 @pytest.fixture
@@ -89,7 +82,7 @@ def test_info_posts_the_model_name(urlopen: Recorder) -> None:
 
 def test_http_error_names_the_status_and_the_server_message(urlopen: Recorder) -> None:
     urlopen.error = urllib.error.HTTPError(
-        "http://x/api/show", 404, "Not Found", {}, io.BytesIO(b'{"error":"model not found"}')
+        "http://x/api/show", 404, "Not Found", Message(), io.BytesIO(b'{"error":"model not found"}')
     )
     with pytest.raises(RooflineError, match=r"HTTP 404 for /api/show: .*model not found"):
         OllamaClient().info("nope")
