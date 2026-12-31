@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roofline-lab"
+version = "0.2.0"
+description = "Predict LLM decode speed from memory bandwidth and bytes read per token, then measure it through Ollama."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+roofline = "roofline_lab.cli:main"
+
+[project.urls]
+Repository = "https://github.com/xenagarage/roofline-lab"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roofline_lab"]
