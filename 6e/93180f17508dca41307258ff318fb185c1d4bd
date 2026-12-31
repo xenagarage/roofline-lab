@@ -1,0 +1,23 @@
+src/roofline_lab/cli.py
+  s_0d3092912e5836::t_8a24ea4a0f0cf4 100
+src/roofline_lab/core.py
+  s_0d3092912e5836::t_f0d3c2d8b8e511 25
+src/roofline_lab/report.py
+  s_0d3092912e5836::t_f19f2fd8fa8d65 21,94,100,104,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e93180f17508dca41307258ff318fb185c1d4bd",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
