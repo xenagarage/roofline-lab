@@ -1,0 +1,27 @@
+src/roofline_lab/cli.py
+  s_0d3092912e5836::t_6ce0a4d130d114 25,27,29-70,92-93,96-97,100-102,106,139-152,158-159,161-173,178-182,186-191,195-208,211-225
+src/roofline_lab/errors.py
+  s_0d3092912e5836::t_142d80c1de69e9 1-5
+src/roofline_lab/measure.py
+  s_0d3092912e5836::t_af00b9f9a63229 5,13-14,38-41,53-55,57,60-63,72-74
+src/roofline_lab/ollama.py
+  s_0d3092912e5836::t_9b7175508fb8a5 6-8,11-14,32-35,42-69,73-78
+src/roofline_lab/report.py
+  s_0d3092912e5836::t_76838680f60542 6-7,10-14,92-108,110-131,136-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6f0d0eb0b79cde077ec8486ce056ae98d8140ff",
+  "prompts": {},
+  "sessions": {
+    "s_0d3092912e5836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a74dcc-766e-4912-9851-51e5a4b0b0c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "xenagarage <shnsenanur@gmail.com>"
+    }
+  }
+}
